@@ -1,0 +1,84 @@
+package org.example;
+
+public class Student {
+    private final int id;
+    private String name;
+    private double  mathGrade,scienceGrade;
+    private static int studentCount;
+
+    public static int  getStudentCount(){
+
+
+        return studentCount;
+    }
+    Student(int id ,String name){
+        this (id ,name ,0.0,0.0);
+    }
+    Student(int id ,String name, double  mathGrade, double  scienceGrade){
+        this.id=id;
+        this.name=name;
+        setMgrade(mathGrade);
+        setSgrade(scienceGrade);
+        studentCount++;
+
+
+
+    }
+
+    public int getId(){
+        return id;
+    }
+    public String getName(){
+        return name;
+    }
+    public double getSgrades(){
+        return scienceGrade;
+
+    } public double getMgrades(){
+        return mathGrade;
+
+    }
+    public void setSgrade(double scienceGrade){
+
+        if(scienceGrade>=0&&scienceGrade<=100){
+            this.scienceGrade=scienceGrade;
+        }
+        else{
+            System.out.println("invalid grade");
+
+        }
+    }
+    public void setMgrade(double mathGrade){
+       if (mathGrade>=0&&mathGrade<=100){
+           this.mathGrade=mathGrade;
+       }
+       else{
+           System.out.println("invalid grade");
+
+       }
+    }
+    public double getAverage(){
+        double average;
+        average=(mathGrade+scienceGrade)/2;
+        return average;
+    }
+    public String getStatus(){
+        if (getAverage()>=60){
+            return "Pass";
+
+        }
+        else
+                return "Fail";
+    }
+    public void displayInfo(){
+        System.out.println("Id"+getId());
+        System.out.println("Name"+getName());
+        System.out.println("mathGrade"+getMgrades());
+        System.out.println("scienceGrade"+getSgrades());
+        System.out.println("Average"+getAverage());
+        System.out.println("Statue"+getStatus());
+    }
+
+
+
+}

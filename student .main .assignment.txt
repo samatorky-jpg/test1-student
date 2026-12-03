@@ -1,0 +1,173 @@
+package org.example;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Enter a no of students:");
+
+        Scanner scanner = new Scanner(System.in);
+        int n;
+
+        do {
+            n = scanner.nextInt();
+            if (n <= 0) {
+                System.out.println("invalid input");
+            }
+        } while (n <= 0);
+
+        Student[] sArr = new Student[n];
+        int id = 0;
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter Id");
+            boolean exist;
+
+            do {
+                exist = false;
+                id = scanner.nextInt();
+
+                for (int j = 0; j < i; j++) {
+                    if (sArr[j].getId() == id) {
+                        exist = true;
+                        System.out.println("Id already exists");
+                        break;
+                    }
+                }
+            } while (exist);
+
+            System.out.println("Enter names");
+            scanner.nextLine();
+            String name = scanner.nextLine();
+
+            double sGrade;
+            do {
+                System.out.println("Enter science grades");
+                sGrade = scanner.nextDouble();
+                if (sGrade < 0 || sGrade > 100) {
+                    System.out.println("invalid grade");
+                }
+            } while (sGrade < 0 || sGrade > 100);
+
+            double mGrade;
+            do {
+                System.out.println("Enter Math grades");
+                mGrade = scanner.nextDouble();
+                if (mGrade < 0 || mGrade > 100) {
+                    System.out.println("invalid grade");
+                }
+            } while (mGrade < 0 || mGrade > 100);
+
+            sArr[i] = new Student(id, name, mGrade, sGrade);
+        }
+
+        int x;
+
+        do {
+            System.out.println("1.Display all");
+            System.out.println("2.Search by id");
+            System.out.println("3.Update grades");
+            System.out.println("4. Highest average");
+            System.out.println("5.Display passed students");
+            System.out.println("6.Pass/Fail totals");
+            System.out.println("0.Exit");
+            x = scanner.nextInt();
+
+            switch (x) {
+                case 1:
+                    System.out.println(Student.getStudentCount());
+                    for (int i = 0; i < n; i++) {
+                        sArr[i].displayInfo();
+                    }
+                    break;
+                case 2:
+                    System.out.println("Enter Id to search:");
+                    int searchId = scanner.nextInt();
+                    boolean found = false;
+                    for (int i = 0; i < n; i++) {
+                        if (sArr[i].getId() == searchId) {
+                            sArr[i].displayInfo();
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Student not found.");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Enter Id to update:");
+                    int updateId = scanner.nextInt();
+                    boolean updated = false;
+                    for (int i = 0; i < n; i++) {
+                        if (sArr[i].getId() == updateId) {
+                            double newS;
+                            do {
+                                System.out.println("Enter new science grade:");
+                                newS = scanner.nextDouble();
+                                if (newS < 0 || newS > 100) {
+                                    System.out.println("invalid grade");
+                                }
+                            } while (newS < 0 || newS > 100);
+
+                            double newM;
+                            do {
+                                System.out.println("Enter new math grade:");
+                                newM = scanner.nextDouble();
+                                if (newM < 0 || newM > 100) {
+                                    System.out.println("invalid grade");
+                                }
+                            } while (newM < 0 || newM > 100);
+
+                            sArr[i].setSgrade(newS);
+                            sArr[i].setMgrade(newM);
+                            updated = true;
+                            break;
+                        }
+                    }
+                    if (!updated) {
+                        System.out.println("Student not found.");
+                    }
+                    break;
+                case 4:
+                    Student top = sArr[0];
+                    for (int i = 1; i < n; i++) {
+                        if (sArr[i].getAverage() > top.getAverage()) {
+                            top = sArr[i];
+                        }
+                    }
+                    top.displayInfo();
+                    break;
+                case 5:
+                    boolean anyPassed = false;
+                    for (int i = 0; i < n; i++) {
+                        if (sArr[i].getAverage() >= 60) {
+                            sArr[i].displayInfo();
+                            anyPassed = true;
+                        }
+                    }
+                    if (!anyPassed) {
+                        System.out.println("No students passed");
+                    }
+                    break;
+                case 6:
+                    int pass = 0;
+                    int fail = 0;
+                    for (int i = 0; i < n; i++) {
+                        if (sArr[i].getStatus().equals("Pass")) {
+                            pass++;
+                        } else {
+                            fail++;
+                        }
+                    }
+                    System.out.println("Pass: " + pass + ", Fail: " + fail);
+                    break;
+                case 0:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        } while (x != 0);
+    }
+}
